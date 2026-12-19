@@ -39,6 +39,6 @@ same problem: `lib{bar}.so` would be named `lib{bar}`.
 `docs/extract-utils-module-name.patch` covers both, leaving legal names alone.
 
 The patch is lost on every `repo sync`, because `build/tools/extract-utils`
-belongs to the LineageOS checkout and not to either repo, so the one symlink it
-affects is declared by hand in `Android.bp`. The blob list no longer carries
-that entry, so a regeneration never competes with it.
+belongs to the LineageOS checkout and not to either repo. The blob list no
+longer carries the `vendor/bin/[` entry: `toybox_vendor` already installs that
+symlink, so a regeneration never competes with it.

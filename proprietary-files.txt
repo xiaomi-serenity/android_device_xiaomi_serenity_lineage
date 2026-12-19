@@ -643,6 +643,7 @@ vendor/lib64/libvendor.xiaomi.hardware.fx.tunnel.so
 vendor/bin/hw/android.hardware.gatekeeper-service.nonsecure
 vendor/bin/hw/android.hardware.gatekeeper-service.trusty
 vendor/etc/init/android.hardware.gatekeeper-service.trusty.rc
+vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.trusty.xml
 
 # GNSS
 vendor/lib64/hw/gps.default.so

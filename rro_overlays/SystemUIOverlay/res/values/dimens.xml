@@ -5,7 +5,5 @@
     <dimen name="physical_power_button_center_screen_location_y">700.0px</dimen>
     <dimen name="physical_fingerprint_sensor_center_screen_location_y">700.0px</dimen>
     <dimen name="physical_fingerprint_sensor_center_screen_location_x">720.0px</dimen>
-    <dimen name="physical_volume_down_button_center_screen_location_y">850.0px</dimen>
-    <dimen name="physical_volume_up_button_center_screen_location_y">550.0px</dimen>
     <dimen name="max_shade_window_blur_radius">17.0dip</dimen>
 </resources>

@@ -1,0 +1,18 @@
+# Vendor init for the stock module loading scheme.
+#
+# vendor_dlkm is not part of the ramdisk, so init's own module loader never
+# sees these modules: the stock firmware loads them with init.insmod.sh from
+# /vendor/lib/modules (a symlink to /vendor_dlkm/lib/modules). The script
+# loads the GKI modules from system_dlkm first, then everything listed in
+# vendor_dlkm modules.load, and finally sets vendor.all.modules.ready, which
+# the stock charge and md rc files wait for.
+
+on early-init
+    start insmod-sh
+
+service insmod-sh /vendor/bin/init.insmod.sh /vendor/lib/modules/init.insmod.cfg ${ro.bootmode}
+    class main
+    user root
+    group root system
+    disabled
+    oneshot

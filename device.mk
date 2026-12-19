@@ -69,6 +69,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilts/modules/modules.load.cali:vendor_dlkm/lib/modules/modules.load.cali \
     $(LOCAL_PATH)/prebuilts/modules/modules.load.charger:vendor_dlkm/lib/modules/modules.load.charger
 
+# Kernel module loader, the stock script and the vendor init that starts it
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilts/bin/init.insmod.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.insmod.sh \
+    $(LOCAL_PATH)/rootdir/etc/init.serenity.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.serenity.rc
+
 # Symlinks declared by hand: the module loader path
 PRODUCT_PACKAGES += \
     vendor_lib_modules
@@ -96,6 +101,9 @@ PRODUCT_PACKAGES += \
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Rootdir, the fstab has to sit in the first stage ramdisk to mount super
+# Rootdir, the fstab has to sit in the first stage ramdisk to mount super.
+# The destination must stay relative to $(PRODUCT_OUT): the build prefixes it,
+# so TARGET_VENDOR_RAMDISK_OUT (which already contains $(PRODUCT_OUT)) would
+# land the file in a nested out/out path and vendor_boot would boot without it.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/fstab.serenity:$(TARGET_VENDOR_RAMDISK_OUT)/first_stage_ramdisk/fstab.serenity
+    $(LOCAL_PATH)/rootdir/etc/fstab.serenity:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.serenity

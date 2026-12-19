@@ -188,7 +188,6 @@ ro.config.per_app_memcg=false
 external_storage.projid.enabled=1
 external_storage.casefold.enabled=1
 external_storage.sdcardfs.enabled=0
-persist.sys.sdcardfs=force_on
 
 # USB
 sys.usb.controller=musb-hdrc.0.auto
@@ -215,7 +214,6 @@ wifi.direct.interface=p2p-dev-wlan0
 persist.vendor.wifi.direct.interface=p2p-dev-wlan0
 ro.vendor.wifi.sap.acs_scan_retry_interval_us=200000
 ro.vendor.wifi.sap.acs_scan_retry_max_count=5
-persist.vendor.wifi.direct.interface=p2p-dev-wlan0
 persist.log.tag.WifiDisplayController=DEBUG
 ro.vendor.wcn.hardware.etcpath=/vendor/firmware
 
@@ -248,7 +246,6 @@ persist.vendor.debug.fp.support=false
 persist.vendor.eng.jeita=1
 persist.vendor.hsppsd_dsp_version=1
 persist.vendor.sys.support.phoneui=true
-ro.vendor.gpio.maxnum=178
 qemu.hw.mainkeys=0
 ro.vendor.wm.elevation=0
 ro.vendor.sggles.enable=1
@@ -272,7 +269,6 @@ ro.vendor.sms.whatsapp.notification=
 ro.vendor.skb.dft_slave=13
 persist.vendor.psm.default=0
 persist.vendor.psm.off2sleep_ms=300000
-ro.vendor.skb.dft_slave=13
 persist.vendor.accessibility.verbosity=V
 persist.vendor.accessibility.sensitivity_watch.enabled=0
 persist.vendor.accessibility.visually_impaired_accessibility_scene.enable=0

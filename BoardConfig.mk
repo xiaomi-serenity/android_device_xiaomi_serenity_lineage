@@ -37,6 +37,7 @@ AB_OTA_PARTITIONS += \
     system \
     system_dlkm \
     system_ext \
+    uni_custom \
     vendor \
     vendor_boot \
     vendor_dlkm \
@@ -52,8 +53,18 @@ BOARD_USES_METADATA_PARTITION := true
 # The build appends the slot suffix, so the names are declared without it
 BOARD_SUPER_PARTITION_SIZE := 5368709120
 BOARD_SUPER_PARTITION_GROUPS := group_unisoc
-BOARD_GROUP_UNISOC_PARTITION_LIST := system system_ext product vendor odm system_dlkm vendor_dlkm
+BOARD_GROUP_UNISOC_PARTITION_LIST := system system_ext product vendor odm system_dlkm vendor_dlkm uni_custom
 BOARD_GROUP_UNISOC_SIZE := 5364514816
+
+# uni_custom carries the stock region customization (TeleService, IMS plugin,
+# framework extension). Nothing here builds it, so it ships as a prebuilt
+# custom image; its AVB descriptor is chained into vbmeta_product, which the
+# fstab checks (avb=vbmeta_product).
+BOARD_CUSTOMIMAGES_PARTITION_LIST := uni_custom
+BOARD_UNI_CUSTOM_IMAGE_LIST := $(DEVICE_PATH)/prebuilts/uni_custom.img
+# The development super.img is assembled from INSTALLED_*IMAGE_TARGET, so the
+# copied custom image has to be visible under that name as well
+INSTALLED_UNI_CUSTOMIMAGE_TARGET := $(PRODUCT_OUT)/uni_custom.img
 
 # Boot chain, sizes read off the phone and matched to the backup bins
 BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
@@ -71,8 +82,10 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 BOARD_FLASH_BLOCK_SIZE := 262144
 
 # GKI, the cmdline and the boot config belong in vendor_boot, boot.img is kernel only
+# board_config.mk appends the "bootconfig" token itself when BOARD_BOOTCONFIG is
+# set, so it must not appear in BOARD_KERNEL_CMDLINE as well.
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
-BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 bootconfig
+BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8
 BOARD_BOOTCONFIG := androidboot.hardware=serenity
 
 # The stock vendor_boot header addresses, the mkbootimg defaults differ on the ramdisk
@@ -123,9 +136,12 @@ TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_NO_BOOTLOADER := true
 
 # Recovery, the stock vendor_boot carries the recovery resources
+# core/Makefile installs TARGET_RECOVERY_FSTAB as /system/etc/recovery.fstab
+# in the recovery ramdisk and disables OTA packaging when it is empty, so it
+# points at the TWRP fstab this tree ships and not at the normal boot fstab.
 BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.serenity
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
@@ -163,19 +179,18 @@ BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
-BOARD_AVB_VBMETA_SYSTEM_EXT := system_dlkm vendor_dlkm
-BOARD_AVB_VBMETA_SYSTEM_EXT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
-BOARD_AVB_VBMETA_SYSTEM_EXT_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_VBMETA_SYSTEM_EXT_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
-BOARD_AVB_VBMETA_SYSTEM_EXT_ROLLBACK_INDEX_LOCATION := 3
-
 BOARD_AVB_VBMETA_VENDOR := vendor
 BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
 
-BOARD_AVB_VBMETA_PRODUCT := product
+# The chained vbmeta images beyond system and vendor only exist if their
+# partition is listed here; the BOARD_AVB_VBMETA_<PART>_* variables alone are
+# not read by the build system.
+BOARD_AVB_VBMETA_CUSTOM_PARTITIONS := product odm system_ext
+
+BOARD_AVB_VBMETA_PRODUCT := product uni_custom
 BOARD_AVB_VBMETA_PRODUCT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_VBMETA_PRODUCT_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_VBMETA_PRODUCT_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
@@ -186,6 +201,12 @@ BOARD_AVB_VBMETA_ODM_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_VBMETA_ODM_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_VBMETA_ODM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_ODM_ROLLBACK_INDEX_LOCATION := 7
+
+BOARD_AVB_VBMETA_SYSTEM_EXT := system_dlkm vendor_dlkm
+BOARD_AVB_VBMETA_SYSTEM_EXT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_VBMETA_SYSTEM_EXT_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_VBMETA_SYSTEM_EXT_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_SYSTEM_EXT_ROLLBACK_INDEX_LOCATION := 3
 
 # Platform
 TARGET_BOARD_PLATFORM := ums9230
@@ -219,6 +240,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
+SYSTEM_EXT_MANIFEST_FILES := $(DEVICE_PATH)/configs/vintf/system_ext/manifest.xml
 ODM_MANIFEST_FILES := $(DEVICE_PATH)/configs/vintf/odm/manifest.xml
 ODM_MANIFEST_SKUS += singlesim wifionly
 ODM_MANIFEST_SINGLESIM_FILES := $(DEVICE_PATH)/configs/vintf/odm/manifest_singlesim.xml

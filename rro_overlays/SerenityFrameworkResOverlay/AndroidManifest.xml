@@ -6,6 +6,6 @@
 
     <overlay
         android:isStatic="true"
-        android:priority="1"
+        android:priority="50"
         android:targetPackage="android" />
 </manifest>
