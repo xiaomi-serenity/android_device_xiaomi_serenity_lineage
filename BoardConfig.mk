@@ -53,7 +53,7 @@ BOARD_USES_METADATA_PARTITION := true
 # The build appends the slot suffix, so the names are declared without it
 BOARD_SUPER_PARTITION_SIZE := 5368709120
 BOARD_SUPER_PARTITION_GROUPS := group_unisoc
-BOARD_GROUP_UNISOC_PARTITION_LIST := system system_ext product vendor odm system_dlkm vendor_dlkm uni_custom
+BOARD_GROUP_UNISOC_PARTITION_LIST := system system_ext product vendor odm system_dlkm vendor_dlkm
 BOARD_GROUP_UNISOC_SIZE := 5364514816
 
 # uni_custom carries the stock region customization (TeleService, IMS plugin,
