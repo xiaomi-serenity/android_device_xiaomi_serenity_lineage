@@ -3,7 +3,6 @@ ro.product.vendor.brand=Xiaomi
 ro.product.vendor.device=serenity
 ro.product.vendor.manufacturer=Xiaomi
 ro.product.vendor.model=Redmi A5
-ro.product.vendor.name=serenity
 
 # Camera
 persist.vendor.cam.shot2shot.enable=1111

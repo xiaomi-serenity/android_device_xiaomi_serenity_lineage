@@ -212,7 +212,7 @@ BOARD_AVB_VBMETA_SYSTEM_EXT_ROLLBACK_INDEX_LOCATION := 3
 # Platform
 TARGET_BOARD_PLATFORM := ums9230
 # Not the boot hardware name, the fstab follows androidboot.hardware
-TARGET_BOOTLOADER_BOARD_NAME := serenity
+TARGET_BOOTLOADER_BOARD_NAME := mivnd_others_ums9230
 TARGET_OTA_ASSERT_DEVICE := serenity
 TARGET_IS_VAB := true
 
