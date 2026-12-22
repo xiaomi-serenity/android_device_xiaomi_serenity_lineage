@@ -7,7 +7,6 @@ type etb_device, dev_type;
 type fm_device, dev_type, mlstrustedobject;
 type goodixfingerprintd_device, dev_type;
 type imgnna_device, dev_type;
-type ir_device, dev_type, mlstrustedobject;
 type loader_device, dev_type;
 type log_device, dev_type, mlstrustedobject;
 type logo_block_device, dev_type;
