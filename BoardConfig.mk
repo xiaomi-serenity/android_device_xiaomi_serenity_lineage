@@ -246,10 +246,6 @@ $(call soong_config_set,qtiaudio,feature_extended_compress_format,true)
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
 SYSTEM_EXT_MANIFEST_FILES := $(DEVICE_PATH)/configs/vintf/system_ext/manifest.xml
-ODM_MANIFEST_FILES := $(DEVICE_PATH)/configs/vintf/odm/manifest.xml
-ODM_MANIFEST_SKUS += singlesim wifionly
-ODM_MANIFEST_SINGLESIM_FILES := $(DEVICE_PATH)/configs/vintf/odm/manifest_singlesim.xml
-ODM_MANIFEST_WIFIONLY_FILES := $(DEVICE_PATH)/configs/vintf/odm/manifest_wifionly.xml
 
 # The dtb partition is all zero in the stock backup, so the dtb travels in
 # vendor_boot: prebuilts/dtb.img feeds --dtb
