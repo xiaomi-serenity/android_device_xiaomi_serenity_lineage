@@ -24,7 +24,7 @@ type proc_sprd_dmc, fs_type, proc_type;
 type proc_uidiodebug, fs_type, proc_type;
 type refnotifyHalService, domain;
 type remosaic_daemon, domain;
-type remosaic_daemon_service, service_manager_type, vndservice_manager_type;
+type remosaic_daemon_service, vndservice_manager_type;
 type ssmh_info_proc, fs_type, proc_type;
 type vdspserver, domain;
 type vendor_algo_service, domain;

@@ -26,7 +26,6 @@ allow engpc ctl_default_prop:property_service set;
 allow engpc ctl_start_prop:property_service set;
 allow engpc ctl_stop_prop:property_service set;
 allow engpc debugfs_pinctrl:dir { read getattr open search };
-allow engpc debugfs_pinctrl:file { read write getattr open };
 allow engpc device:dir { read open };
 allow engpc device_emmc_powp:chr_file { ioctl read write open };
 allow engpc dmabuf_system_heap_device:chr_file { ioctl read open };
