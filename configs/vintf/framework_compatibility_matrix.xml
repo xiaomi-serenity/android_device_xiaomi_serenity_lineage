@@ -24,6 +24,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.sprd.hardware.aiserver</name>
+        <version>2</version>
         <interface>
             <name>IAIService</name>
             <instance>default</instance>
@@ -39,12 +40,13 @@
     <hal format="aidl" optional="true">
         <name>vendor.sprd.hardware.connmgr</name>
         <interface>
-            <name>IConnMgr</name>
+            <name>IConnmgr</name>
             <instance>default</instance>
         </interface>
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.sprd.hardware.cplog_svc</name>
+        <version>3</version>
         <interface>
             <name>ILogTransportInductor</name>
             <instance>default</instance>
@@ -56,6 +58,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.sprd.hardware.enhance</name>
+        <version>4</version>
         <interface>
             <name>IEnhance</name>
             <instance>default</instance>
@@ -119,6 +122,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.sprd.hardware.tool</name>
+        <version>3</version>
         <interface>
             <name>IToolControl</name>
             <instance>default</instance>
@@ -126,6 +130,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.sprd.hardware.unipnp</name>
+        <version>2</version>
         <interface>
             <name>IUnionPnP</name>
             <instance>default</instance>
@@ -140,6 +145,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.ai_engine</name>
+        <version>2</version>
         <interface>
             <name>IAIEngineControl</name>
             <instance>default</instance>
@@ -162,6 +168,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.radio.data</name>
+        <version>3</version>
         <interface>
             <name>IExtRadioData</name>
             <instance>slot1</instance>
@@ -170,6 +177,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.radio.ims</name>
+        <version>3</version>
         <interface>
             <name>IImsRadio</name>
             <instance>slot1</instance>
@@ -193,6 +201,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.radio.messaging</name>
+        <version>3</version>
         <interface>
             <name>IExtRadioMessaging</name>
             <instance>slot1</instance>
@@ -201,6 +210,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.radio.modem</name>
+        <version>3</version>
         <interface>
             <name>IExtRadioModem</name>
             <instance>slot1</instance>
@@ -209,6 +219,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.radio.network</name>
+        <version>3</version>
         <interface>
             <name>IExtRadioNetwork</name>
             <instance>slot1</instance>
@@ -225,6 +236,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.radio.sim</name>
+        <version>3</version>
         <interface>
             <name>IExtRadioSim</name>
             <instance>slot1</instance>
@@ -233,6 +245,7 @@
     </hal>
     <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.radio.voice</name>
+        <version>3</version>
         <interface>
             <name>IExtRadioVoice</name>
             <instance>slot1</instance>
@@ -240,7 +253,15 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
+        <name>vendor.unisoc.hardware.unicomposer</name>
+        <interface>
+            <name>IUniComposer</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
         <name>vendor.unisoc.hardware.uniview</name>
+        <version>2</version>
         <interface>
             <name>IUniviewManager</name>
             <instance>default</instance>
