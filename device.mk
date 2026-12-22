@@ -77,10 +77,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilts/bin/init.insmod.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.insmod.sh \
     $(LOCAL_PATH)/rootdir/etc/init.serenity.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.serenity.rc
 
-# Symlinks declared by hand: the module loader path
-PRODUCT_PACKAGES += \
-    vendor_lib_modules
-
 # Toybox, the platform builds the binary and its symlink farm
 PRODUCT_PACKAGES += \
     toybox_vendor
