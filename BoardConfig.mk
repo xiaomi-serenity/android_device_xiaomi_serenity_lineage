@@ -241,6 +241,7 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 # Soong
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH)
+$(call soong_config_set,qtiaudio,feature_extended_compress_format,true)
 
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
