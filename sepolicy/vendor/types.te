@@ -4,9 +4,9 @@ type hal_default_hdcp_hwservice, hwservice_manager_type;
 
 # Stock vendor policy types
 type cp_diskserver_v2, domain;
-type debugfs_ion, fs_type, debugfs_type;
-type debugfs_pinctrl, fs_type, debugfs_type;
-type debugfs_sipc, fs_type, debugfs_type;
+type debugfs_ion, fs_type;
+type debugfs_pinctrl, fs_type;
+type debugfs_sipc, fs_type;
 type hal_codec2_unisoc, domain;
 type hal_cplog_connmgr_default, domain;
 type hal_drm_cdrm, domain;
@@ -24,7 +24,7 @@ type proc_sprd_dmc, fs_type, proc_type;
 type proc_uidiodebug, fs_type, proc_type;
 type refnotifyHalService, domain;
 type remosaic_daemon, domain;
-type remosaic_daemon_service;
+type remosaic_daemon_service, service_manager_type;
 type ssmh_info_proc, fs_type, proc_type;
 type vdspserver, domain;
 type vendor_algo_service, domain;
@@ -76,10 +76,10 @@ type version_info, sysfs_type, fs_type, proc_type;
 type virtual_proximity_file, sysfs_type, fs_type, proc_type;
 
 # Stock platform public types that current platform policy no longer exports
-type media_prop, property_type;
-type sf_hwc_prop, property_type;
-type unicpu_prop, property_type;
-type unipnp_prop, property_type;
+type media_prop, property_type, vendor_property_type;
+type sf_hwc_prop, property_type, vendor_property_type;
+type unicpu_prop, property_type, vendor_property_type;
+type unipnp_prop, property_type, vendor_property_type;
 type proc_cmd_history, fs_type, proc_type;
 type proc_cpu_usage, fs_type, proc_type;
 type proc_monitorenable, fs_type, proc_type;

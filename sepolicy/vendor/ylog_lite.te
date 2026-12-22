@@ -161,7 +161,6 @@ allow ylog_lite tmpfs:dir search;
 allow ylog_lite ashmem_device:chr_file execute;
 allow ylog_lite proc_net:file { read getattr open };
 allow ylog_lite ion_device:chr_file getattr;
-allow ylog_lite debugfs_mmc:file { read getattr open };
 allow ylog_lite debugfs_mmc:dir search;
 allow ylog_lite mnt_media_rw_file:dir { read write create getattr setattr rename open add_name remove_name reparent search rmdir };
 allow ylog_lite mnt_media_rw_file:file { read write create getattr setattr append unlink rename open };

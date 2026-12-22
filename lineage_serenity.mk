@@ -23,5 +23,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-Xiaomi-serenity
 
 # Fingerprint read from the stock A17.0.4.0.XGWMIXM vendor build props
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="serenity_global-user 17 CP2A.260605.016 A17.0.4.0.XGWMIXM release-keys" \
+    BuildDesc="serenity_global-user 17 CP2A.260605.016 A17.0.4.0.XGWMIXM release-keys" \
+    BuildSystemDesc="serenity_global-user 17 CP2A.260605.016 A17.0.4.0.XGWMIXM release-keys" \
     BuildFingerprint=Redmi/serenity_global/serenity:17/CP2A.260605.016/A17.0.4.0.XGWMIXM:user/release-keys
