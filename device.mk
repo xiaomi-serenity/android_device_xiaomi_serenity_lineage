@@ -22,9 +22,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
 
-# Boot control
+# Recovery HALs
 PRODUCT_PACKAGES += \
-    android.hardware.boot-service.default_recovery
+    android.hardware.boot-service.default_recovery \
+    android.hardware.fastboot-service.example_recovery \
+    android.hardware.health-service.example_recovery
 
 # Power stats, the platform builds the service the blob list used to ship
 PRODUCT_PACKAGES += \
@@ -103,4 +105,5 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # so TARGET_VENDOR_RAMDISK_OUT (which already contains $(PRODUCT_OUT)) would
 # land the file in a nested out/out path and vendor_boot would boot without it.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/fstab.serenity:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.serenity
+    $(LOCAL_PATH)/rootdir/etc/fstab.serenity:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.serenity \
+    $(LOCAL_PATH)/recovery/root/init.recovery.serenity.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.serenity.rc
