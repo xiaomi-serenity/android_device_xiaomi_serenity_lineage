@@ -6,6 +6,7 @@
 DEVICE_PATH := device/xiaomi/serenity
 
 BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 # Architecture, arm64 with the stock 32 bit vendor runtime
 TARGET_ARCH := arm64
