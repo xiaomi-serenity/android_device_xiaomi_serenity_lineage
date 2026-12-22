@@ -9,7 +9,7 @@ knows how deep it is.
 
 import re
 
-RENAME = re.compile(r'^(.+?)_(\d+)_(\d+)$')
+RENAME = re.compile(r'^(.+?)_(?:\d{6}|\d+_\d+)$')
 
 
 def split_top(text):
@@ -55,7 +55,7 @@ def strip_version(name):
     """Drop a trailing _NN_NN from a type name. AOSP defines the mapping:
     private/compat/33.0/33.0.cil carries (typeattributeset init_33_0 (init))."""
     m = RENAME.match(name)
-    if m and m.group(2).isdigit() and m.group(3).isdigit():
+    if m:
         return m.group(1)
     return name
 

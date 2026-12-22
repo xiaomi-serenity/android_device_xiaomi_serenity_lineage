@@ -74,7 +74,7 @@ def idents(text):
 
 def restrip(text):
     """Drop _NN_NN from every bare word in a rule body."""
-    return re.sub(r'\b([A-Za-z0-9_]+?)_\d+_\d+\b', r'\1', text)
+    return re.sub(r'\b([A-Za-z0-9_]+?)_(?:\d{6}|\d+_\d+)\b', r'\1', text)
 
 
 def build_platform():

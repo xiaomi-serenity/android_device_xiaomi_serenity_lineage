@@ -5,8 +5,8 @@ type dcxsrv_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(dcxsrv)
 
 allow dcxsrv dcxsrv_exec:file { read getattr map execute open entrypoint };
-allow dcxsrv sysfs_202604:file { ioctl read write open };
+allow dcxsrv sysfs:file { ioctl read write open };
 allow dcxsrv prod_file:dir { read write open add_name remove_name search };
-allow dcxsrv mnt_vendor_file_202604:dir search;
+allow dcxsrv mnt_vendor_file:dir search;
 allow dcxsrv prod_file:file { ioctl read write create getattr setattr lock append map unlink open watch watch_reads };
 allow dcxsrv vendor_fs_prop:file { read getattr map open };

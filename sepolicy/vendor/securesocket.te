@@ -8,9 +8,9 @@ allow securesocket securesocket_exec:file { read getattr map execute open entryp
 allow securesocket teetz_device:chr_file { ioctl read write open };
 allow securesocket self:tcp_socket { read write create bind connect listen accept getopt setopt };
 allow securesocket self:udp_socket { read write create getattr connect getopt setopt };
-allow securesocket port_202604:tcp_socket { name_bind name_connect };
-allow securesocket port_202604:udp_socket name_bind;
-allow securesocket node_202604:tcp_socket node_bind;
-allow securesocket node_202604:udp_socket node_bind;
-allow securesocket fwmarkd_socket_202604:sock_file write;
-allow securesocket netd_202604:unix_stream_socket connectto;
+allow securesocket port:tcp_socket { name_bind name_connect };
+allow securesocket port:udp_socket name_bind;
+allow securesocket node:tcp_socket node_bind;
+allow securesocket node:udp_socket node_bind;
+allow securesocket fwmarkd_socket:sock_file write;
+allow securesocket netd:unix_stream_socket connectto;

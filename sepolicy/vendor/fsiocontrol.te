@@ -5,4 +5,4 @@ type fsiocontrol_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(fsiocontrol)
 
 allow fsiocontrol fsiocontrol_exec:file { read getattr map execute open entrypoint };
-allow fsiocontrol sysfs_202604:file { read write getattr open };
+allow fsiocontrol sysfs:file { read write getattr open };

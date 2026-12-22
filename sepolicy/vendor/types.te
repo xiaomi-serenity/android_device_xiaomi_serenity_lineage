@@ -74,3 +74,23 @@ type sysfs_usb_supply, sysfs_type, fs_type;
 type sysfs_wcn, sysfs_type, fs_type;
 type version_info, sysfs_type, fs_type, proc_type;
 type virtual_proximity_file, sysfs_type, fs_type, proc_type;
+
+# Stock platform public types that current platform policy no longer exports
+type media_prop, property_type;
+type sf_hwc_prop, property_type;
+type unicpu_prop, property_type;
+type unipnp_prop, property_type;
+type proc_cmd_history, fs_type, proc_type;
+type proc_cpu_usage, fs_type, proc_type;
+type proc_monitorenable, fs_type, proc_type;
+type proc_uic_ec, fs_type, proc_type;
+type proc_unipnp, fs_type, proc_type;
+type sysfs_display_aod, fs_type, sysfs_type;
+type sysfs_dpu, fs_type, sysfs_type;
+type trusty_device_new, dev_type;
+type userlog_device, dev_type;
+type remotedisplay;
+type sprd_powertest_app;
+type tool_service;
+type unisoc_hardware_audio_core_tunning;
+type unisoc_hardware_audio_core_tunning_service, service_manager_type;
