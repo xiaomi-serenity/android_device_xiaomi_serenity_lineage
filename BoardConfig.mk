@@ -83,10 +83,11 @@ BOARD_FLASH_BLOCK_SIZE := 262144
 
 # GKI, the cmdline and the boot config belong in vendor_boot, boot.img is kernel only
 # board_config.mk appends the "bootconfig" token itself when BOARD_BOOTCONFIG is
-# set, so it must not appear in BOARD_KERNEL_CMDLINE as well.
+# set; the stock vendor_boot has it twice, so keep one in the cmdline too.
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
-BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8
+BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 bootconfig erofs.reserved_pages=64
 BOARD_BOOTCONFIG := androidboot.hardware=serenity
+BOARD_RAMDISK_USE_LZ4 := true
 
 # The stock vendor_boot header addresses, the mkbootimg defaults differ on the ramdisk
 BOARD_MKBOOTIMG_ARGS += --base 0x00000000
