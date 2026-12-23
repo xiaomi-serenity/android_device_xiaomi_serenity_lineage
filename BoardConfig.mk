@@ -107,10 +107,13 @@ BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 # Kernel modules, the stock vendor_dlkm partition ships as a prebuilt
 BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)/prebuilts/modules/*.ko)
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilts/modules/modules.load))
-# Recovery loads its modules from the vendor ramdisk; touch drivers are left
-# out of the fatal first-stage list and modprobed by init.recovery.serenity.rc.
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(DEVICE_PATH)/prebuilts/modules/,$(shell cat $(DEVICE_PATH)/recovery/root/lib/modules/modules.load))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(filter-out sprd_touchscreen_ts.ko focaltech_ft8057_spi_ts.ko novatek_nt36528a_spi_ts.ko omnivision_tcm_td4160_ts.ko,$(shell cat $(DEVICE_PATH)/recovery/root/lib/modules/modules.load))
+# Recovery first-stage modules are the stock vendor_boot set; touch drivers are
+# added from vendor_dlkm and modprobed by init.recovery.serenity.rc.
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := \
+    $(wildcard $(DEVICE_PATH)/prebuilts/vendor_boot_modules/*.ko) \
+    $(addprefix $(DEVICE_PATH)/prebuilts/modules/,sprd_touchscreen_ts.ko focaltech_ft8057_spi_ts.ko novatek_nt36528a_spi_ts.ko omnivision_tcm_td4160_ts.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilts/vendor_boot_modules/modules.load))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilts/vendor_boot_modules/modules.load.recovery))
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
