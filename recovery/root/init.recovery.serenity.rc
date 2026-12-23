@@ -1,6 +1,9 @@
 # Lineage recovery init for the Redmi A5 / POCO C71 (serenity)
 import /init.recovery.common.rc
 
+on early-init
+    setprop ro.boot.dynamic_partitions true
+
 on init
     setprop sys.usb.configfs 1
     write /sys/module/firmware_class/parameters/path /lib/firmware
