@@ -111,7 +111,7 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilts
 # added from vendor_dlkm and modprobed by init.recovery.serenity.rc.
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := \
     $(wildcard $(DEVICE_PATH)/prebuilts/vendor_boot_modules/*.ko) \
-    $(addprefix $(DEVICE_PATH)/prebuilts/modules/,sprd_touchscreen_ts.ko focaltech_ft8057_spi_ts.ko novatek_nt36528a_spi_ts.ko omnivision_tcm_td4160_ts.ko)
+    $(addprefix $(DEVICE_PATH)/prebuilts/modules/,hq_tp.ko sprd_touchscreen_ts.ko focaltech_ft8057_spi_ts.ko novatek_nt36528a_spi_ts.ko omnivision_tcm_td4160_ts.ko)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilts/vendor_boot_modules/modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilts/vendor_boot_modules/modules.load.recovery))
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
