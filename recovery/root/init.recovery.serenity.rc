@@ -6,6 +6,6 @@ on init
 on boot
     write /sys/class/backlight/sprd_backlight/brightness 1600
     class_start early_hal
-    # Touch drivers live in vendor_dlkm. Drivers for panels that are not
-    # present fail to probe, so modprobe -a (not the fatal first-stage list).
-    exec_background u:r:modprobe:s0 -- /system/bin/modprobe -a -d /vendor/lib/modules sprd_touchscreen_ts focaltech_ft8057_spi_ts novatek_nt36528a_spi_ts omnivision_tcm_td4160_ts
+    # Touch drivers are in the vendor ramdisk but not in the fatal first-stage
+    # list. Drivers for panels that are not present fail to probe, so use -a.
+    exec_background u:r:modprobe:s0 -- /system/bin/modprobe -a -d /lib/modules sprd_touchscreen_ts focaltech_ft8057_spi_ts novatek_nt36528a_spi_ts omnivision_tcm_td4160_ts
