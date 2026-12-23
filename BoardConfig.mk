@@ -225,7 +225,7 @@ TARGET_IS_VAB := true
 ENABLE_VENDOR_RIL_SERVICE := true
 
 # Vendor patch level, from the stock ro.vendor.build.security_patch
-VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
+VENDOR_SECURITY_PATCH := 2026-11-05
 
 # Sepolicy
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
