@@ -106,4 +106,5 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # land the file in a nested out/out path and vendor_boot would boot without it.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.serenity:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.serenity \
+    $(LOCAL_PATH)/recovery/root/init.recovery.common.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.common.rc \
     $(LOCAL_PATH)/recovery/root/init.recovery.serenity.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.serenity.rc

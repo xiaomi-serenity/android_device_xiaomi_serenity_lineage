@@ -1,4 +1,5 @@
 # Lineage recovery init for the Redmi A5 / POCO C71 (serenity)
+import /init.recovery.common.rc
 
 on init
     setprop sys.usb.configfs 1
