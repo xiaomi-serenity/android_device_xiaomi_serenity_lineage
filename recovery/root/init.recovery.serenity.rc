@@ -3,10 +3,11 @@ import /init.recovery.common.rc
 
 on init
     setprop sys.usb.configfs 1
+    write /sys/module/firmware_class/parameters/path /lib/firmware
 
 on boot
     write /sys/class/backlight/sprd_backlight/brightness 1600
     class_start early_hal
     # Touch drivers are in the vendor ramdisk but not in the fatal first-stage
-    # list. Drivers for panels that are not present fail to probe, so use -a.
-    exec_background u:r:modprobe:s0 -- /system/bin/modprobe -a -d /lib/modules hq_tp sprd_touchscreen_ts focaltech_ft8057_spi_ts novatek_nt36528a_spi_ts omnivision_tcm_td4160_ts
+    # list. This device uses the Novatek panel.
+    exec_background u:r:modprobe:s0 -- /system/bin/modprobe -a -d /lib/modules hq_tp sprd_touchscreen_ts novatek_nt36528a_spi_ts
