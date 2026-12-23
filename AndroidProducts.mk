@@ -4,9 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_serenity.mk
+    $(LOCAL_DIR)/custom_serenity.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_serenity-cp2a-userdebug \
-    lineage_serenity-cp2a-user \
-    lineage_serenity-cp2a-eng
+    custom_serenity-cp2a-userdebug \
+    custom_serenity-cp2a-user \
+    custom_serenity-cp2a-eng
