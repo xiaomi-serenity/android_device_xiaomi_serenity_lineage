@@ -138,10 +138,9 @@ TARGET_NO_BOOTLOADER := true
 
 # Recovery, the stock vendor_boot carries the recovery resources
 # core/Makefile installs TARGET_RECOVERY_FSTAB as /system/etc/recovery.fstab
-# in the recovery ramdisk and disables OTA packaging when it is empty, so it
-# points at the TWRP fstab this tree ships and not at the normal boot fstab.
+# in the recovery ramdisk and disables OTA packaging when it is empty.
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
